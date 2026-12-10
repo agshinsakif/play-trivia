@@ -10,17 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* Theme: TV quiz studio — dark stage, blue LED wall, neon podiums in blue / yellow / green / red, purple brand */
+/* Theme: TV quiz studio — dark stage, blue glow, neon podiums in blue / yellow / green / red, purple brand */
 :root{--bg:#050b1f;--glass:rgba(16,30,72,.55);--glass2:rgba(28,48,108,.72);--line:rgba(130,170,255,.20);--ink:#f3f6ff;--muted:#97a6cf;
   --purple:#8b45e8;--blue:#2f7bff;--green:#22c55e;--yellow:#ffd21f;--red:#ff3b47;--grad:linear-gradient(135deg,#8b45e8,#2f7bff);
   --r:18px;--f:Lexend,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{background:radial-gradient(90% 55% at 50% -5%,rgba(47,123,255,.42),transparent 70%),radial-gradient(70% 40% at 50% 105%,rgba(139,69,232,.30),transparent 70%),linear-gradient(180deg,#081537,#050b1f 60%);background-attachment:fixed;min-height:100%}
+html{background:#060a18;min-height:100%}
 body{margin:0;color:var(--ink);font:500 17px/1.35 var(--f);min-height:100svh;overflow-x:clip;position:relative}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:repeating-linear-gradient(90deg,rgba(90,160,255,.10) 0 1px,transparent 1px 16px),repeating-linear-gradient(90deg,rgba(120,190,255,.07) 0 3px,transparent 3px 53px);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 50%,transparent 80%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 50%,transparent 80%)}
 button{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;color:var(--ink);background:var(--glass2);padding:10px 16px;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:filter .12s,transform .06s,box-shadow .12s}
 button:hover:not(:disabled){filter:brightness(1.18)}
 button:active:not(:disabled){transform:translateY(1px)}
@@ -170,7 +167,7 @@ select option{background:#0d1838}
   .rows{overflow:visible;flex:none;padding:2px}
   .prow{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 52px 52px 26px;gap:7px}
   .empty{grid-template-columns:1fr;text-align:center;justify-items:center}
-  .nqbar{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#050b1f 35%);z-index:3}
+  .nqbar{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#060a18 35%);z-index:3}
   .nqbar .b2{display:block;min-height:64px;font-size:18px}
   .nq{height:64px;font-size:21px}
   #hJoinBtn{display:none}.hbar>button{padding:6px 12px;font-size:14px}.timer{font-size:32px}
@@ -293,12 +290,15 @@ select option{background:#0d1838}
 .box{width:min(520px,100%);background:#0f1b44;border:1px solid var(--line);border-radius:26px;padding:22px;display:grid;gap:14px;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04)}
 .box h2{margin:0;font:800 26px/1.1 var(--f)}
 .box p{margin:0;font-size:19px}
-.jov{width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;text-align:center;background:linear-gradient(160deg,#13235a,#0b1538)}
+.jov{width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;text-align:center}
 .jov h2{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.02em}
 .digits{display:flex;justify-content:center;gap:clamp(8px,1.2vw,14px);margin:6px 0}
 .digits span{background:linear-gradient(180deg,#1d2f72,#0e1a45);border:2px solid transparent;background-clip:padding-box;border-radius:18px;font:800 clamp(58px,10vw,124px)/1.25 var(--f);width:1.05em;position:relative;box-shadow:0 0 0 2px #5b6cf0,0 0 34px rgba(91,92,240,.5);text-shadow:0 0 24px rgba(120,170,255,.8)}
 .jov .qr{width:min(38vh,340px,100%);margin:0 auto;box-shadow:0 0 50px rgba(47,123,255,.5)}
 .url{font-size:clamp(16px,1.9vw,22px);word-break:break-all;color:#8fb6ff;font-weight:700}
+button.url{background:rgba(255,255,255,.05);border:1px dashed rgba(143,182,255,.5);border-radius:16px;padding:10px 16px;display:grid;gap:2px;justify-self:center;max-width:100%}
+button.url small{font-size:13px;color:var(--muted);font-weight:500}
+button.url.done{border-style:solid;border-color:var(--green);color:var(--green)}
 .jov .wide{grid-column:1/-1}
 .qroff{font-size:16px;color:var(--muted);border:1px dashed var(--line);border-radius:16px;padding:20px}
 @media(max-width:760px){.jov{grid-template-columns:1fr;gap:14px}}
@@ -318,7 +318,7 @@ label.opt small{display:block;color:var(--muted);font-weight:300;font-size:14px}
   <div class="box jov">
     <div style="display:grid;gap:12px">
       <h2 id="jovT" data-i="joinGame">Join the game</h2>
-      <p class="url" id="jUrl"></p>
+      <button type="button" class="url" id="jUrl"><span id="jUrlT"></span><small id="jUrlS"></small></button>
       <p class="muted" data-i="roomCode">Room code</p>
       <div class="digits" id="jDigits"></div>
     </div>
@@ -371,7 +371,7 @@ en:{app:'Play Trivia',create:'Create a Room',joinRoom:'Join a Room',resume:'Resu
  room:'Room',nPlayers:'{n} players',joinScreen:'Join screen',settings:'Settings',closeRoom:'Close room',newGame:'New Game',newTopic:'New Topic',newQ:'New Question',qval:'Question Value',
  open:'Buzzers OPEN',locked:'Buzzers locked',noBuzz:'No buzzes yet',correct:'Correct',wrong:'Wrong',openBtn:'Open',lockBtn:'Lock',reset:'Reset',
  keys:'Keys: O open/lock · R reset · C correct · W wrong · N new question',first:'first',waiting:'Waiting for players…',waitHint:'Scan the QR code with a phone camera, or open this website, tap “Join a Room” and type the code.',
- scanJoin:'Scan to join',qrOff:'The QR code shows when the website is online (opened from a web link, not as a file).',
+ scanJoin:'Scan to join',tapCopy:'Tap to copy the link',copied:'Link copied!',copyFail:'Could not copy. Select the link and copy it.',qrOff:'The QR code shows when the website is online (opened from a web link, not as a file).',
  joinGame:'Join the game',goTo:'Go to {u}',openSite:'Open this website and tap “Join a Room”',roomCode:'Room code',joinedN:'{n} players joined',start:'Start',
  confirm:'Confirmation',yes:'Yes',no:'No',newGameQ:'Are you sure you want to start a new game? All scores go back to 0.',removeT:'Remove player',removeQ:'Remove {n} from the room?',
  closeQ:'Close room {c}? Everyone will be disconnected and scores are deleted.',leave:'Leave',leaveQ:'Leave this room? Your score stays with the host if you come back.',
@@ -391,7 +391,7 @@ az:{app:'Trivia Oyna',create:'Otaq yarat',joinRoom:'Otağa qoşul',resume:'{c} o
  room:'Otaq',nPlayers:'{n} oyunçu',joinScreen:'Qoşulma ekranı',settings:'Ayarlar',closeRoom:'Otağı bağla',newGame:'Yeni oyun',newTopic:'Yeni mövzu',newQ:'Yeni sual',qval:'Sualın dəyəri',
  open:'Düymələr AÇIQ',locked:'Düymələr bağlı',noBuzz:'Hələ düymə sıxan yoxdur',correct:'Düzdür',wrong:'Səhvdir',openBtn:'Aç',lockBtn:'Bağla',reset:'Sıfırla',
  keys:'Klaviatura: O aç/bağla · R sıfırla · C düz · W səhv · N yeni sual',first:'birinci',waiting:'Oyunçular gözlənilir…',waitHint:'QR kodu telefon kamerası ilə skan et və ya bu saytı aç, “Otağa qoşul” düyməsinə bas və kodu yaz.',
- scanJoin:'Qoşulmaq üçün skan et',qrOff:'QR kod sayt internetdə açılanda görünür (fayl kimi yox, veb linklə).',
+ scanJoin:'Qoşulmaq üçün skan et',tapCopy:'Linki kopyalamaq üçün toxun',copied:'Link kopyalandı!',copyFail:'Kopyalamaq alınmadı. Linki seçib kopyala.',qrOff:'QR kod sayt internetdə açılanda görünür (fayl kimi yox, veb linklə).',
  joinGame:'Oyuna qoşul',goTo:'{u} ünvanına keç',openSite:'Bu saytı aç və “Otağa qoşul” düyməsinə bas',roomCode:'Otaq kodu',joinedN:'{n} oyunçu qoşulub',start:'Başla',
  confirm:'Təsdiq',yes:'Bəli',no:'Xeyr',newGameQ:'Yeni oyuna başlamaq istəyirsən? Bütün xallar 0 olacaq.',removeT:'Oyunçunu çıxar',removeQ:'{n} otaqdan çıxarılsın?',
  closeQ:'{c} otağı bağlansın? Hamı çıxacaq və xallar silinəcək.',leave:'Çıx',leaveQ:'Otaqdan çıxırsan? Geri qayıtsan, xalın aparıcıda qalır.',
@@ -437,6 +437,18 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.fx,.pm');
 /* ---------- sounds ---------- */
 let ac=null,soundOn=true;
 function tone(seq){if(!soundOn)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let tt=ac.currentTime;for(const[f,d,type]of seq){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(.12,tt);g.gain.exponentialRampToValueAtTime(.001,tt+d);o.connect(g).connect(ac.destination);o.start(tt);o.stop(tt+d);tt+=d*.9}}catch(e){}}
+// classic TV game-show buzzer ("BZZZT"): detuned low saw/square, 60 Hz electric rasp, soft clipping
+function buzzer(dur=.85,vol=.4){if(!soundOn)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  const t0=ac.currentTime+.01,end=t0+dur,out=ac.createGain();
+  out.gain.setValueAtTime(.0001,t0);out.gain.exponentialRampToValueAtTime(vol,t0+.012);out.gain.setValueAtTime(vol,end-.09);out.gain.exponentialRampToValueAtTime(.0001,end);
+  const sh=ac.createWaveShaper(),cv=new Float32Array(1024);for(let i=0;i<1024;i++){cv[i]=Math.tanh(3.5*(i/511.5-1))}sh.curve=cv;
+  const am=ac.createGain();am.gain.value=.65;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.type='square';lfo.frequency.value=60;lg.gain.value=.35;lfo.connect(lg).connect(am.gain);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=70;
+  const mix=ac.createGain();mix.gain.value=.55;mix.connect(sh).connect(am).connect(lp).connect(hp).connect(out).connect(ac.destination);
+  const oscs=[lfo];for(const[type,f,g]of[['sawtooth',118,.55],['square',119.6,.35],['sawtooth',236.5,.22],['square',354,.08]]){const o=ac.createOscillator(),og=ac.createGain();o.type=type;o.frequency.value=f;og.gain.value=g;o.connect(og).connect(mix);oscs.push(o)}
+  for(const o of oscs){o.start(t0);o.stop(end+.05)}}catch(e){}}
+const unlock=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
+document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);
 const SND={buzz:[[880,.12],[660,.2]],right:[[660,.1,'sine'],[990,.25,'sine']],wrong:[[170,.4,'sawtooth']],open:[[520,.08,'sine'],[780,.14,'sine']],time:[[440,.15],[440,.15],[300,.35]]};
 
 /* ---------- confirm dialog (default = No) ---------- */
@@ -530,7 +542,7 @@ function onBuzz(p,at){
   // latency fix: use the player's own press time (synced to host clock), never before opening or after arrival
   const at2=Math.max(H.openedAt,Math.min(now,Number.isFinite(at)?at:now));
   H.order.push({id:p.id,t:at2,res:null});H.order.sort((a,b)=>a.t-b.t);
-  if(H.order.length===1)tone(SND.buzz);
+  if(H.order.length===1){buzzer();try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}else tone([[880,.06,'sine']]); // host hears the buzz too
   pickActive();syncHost();
 }
 function judge(ok){
@@ -592,7 +604,7 @@ function broadcast(){
 function syncHost(){renderHost();broadcast();hostSave()}
 function showJoinOv(){
   const url=isWeb?joinUrl(H.code):'',qr=qrSvg(url);
-  $('#jUrl').textContent=url?t('goTo',{u:url.replace(/^https?:\/\//,'')}):t('openSite');
+  $('#jUrlT').textContent=url?'🔗 '+url.replace(/^https?:\/\//,''):t('openSite');$('#jUrlS').textContent=url?t('tapCopy'):'';$('#jUrl').disabled=!url;$('#jUrl').classList.remove('done');
   $('#jDigits').innerHTML=[...H.code].map(d=>`<span>${esc(d)}</span>`).join('');
   $('#jCount').textContent=t('joinedN',{n:[...H.players.values()].filter(p=>p.online).length});
   const box=$('#jQr');if(qr){box.className='qr';box.innerHTML=qr}else{box.className='qroff';box.textContent=t('qrOff')}
@@ -609,6 +621,11 @@ $('#rows').addEventListener('click',async e=>{const b=e.target.closest('button')
 $('#bOk').onclick=$('#bOk2').onclick=()=>judge(true);$('#bNo').onclick=$('#bNo2').onclick=()=>judge(false);
 $('#bOpen').onclick=toggleOpen;$('#bReset').onclick=()=>{resetBuzz();syncHost()};
 $('#hCodeChip').onclick=$('#hJoinBtn').onclick=$('#jMini').onclick=showJoinOv;$('#jStart').onclick=()=>$('#joinOv').hidden=true;
+function copyText(x){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(x);
+  return new Promise((res,rej)=>{const a=document.createElement('textarea');a.value=x;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}a.remove()})}
+let copyT=0;
+$('#jUrl').onclick=()=>{const url=joinUrl(H.code),b=$('#jUrl');copyText(url).then(()=>{b.classList.add('done');$('#jUrlS').textContent=t('copied')},()=>{$('#jUrlS').textContent=t('copyFail')});
+  clearTimeout(copyT);copyT=setTimeout(()=>{b.classList.remove('done');$('#jUrlS').textContent=t('tapCopy')},2000)};
 $('#hSetBtn').onclick=()=>{$('#sAuto').checked=H.set.autoOpen;$('#sPen').checked=H.set.penalty;$('#sWrong').checked=H.set.wrongLoses;$('#sSound').checked=H.set.sound;$('#sTimer').value=String(H.set.timer);$('#setOv').hidden=false};
 $('#sDone').onclick=()=>{H.set={autoOpen:$('#sAuto').checked,penalty:$('#sPen').checked,wrongLoses:$('#sWrong').checked,sound:$('#sSound').checked,timer:+$('#sTimer').value};soundOn=H.set.sound;$('#setOv').hidden=true;syncHost()};
 $('#hClose').onclick=async()=>{if(!await ask(t('closeRoom'),t('closeQ',{c:H.code})))return;
@@ -700,7 +717,7 @@ function buzz(){
   const s=P.st;if(!s||!P.conn||!P.conn.open)return;const y=s.you;
   if(y.pos||y.out||y.wrong)return;
   send(P.conn,{t:'buzz',at:Date.now()+P.offset});
-  if(s.open){tone(SND.buzz);try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}$('#bz').className='bz queued';$('#bz').textContent='…'}
+  if(s.open){buzzer(.6,.38);try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}$('#bz').className='bz queued';$('#bz').textContent='…'}
 }
 $('#bz').addEventListener('pointerdown',e=>{e.preventDefault();buzz()});
 $('#bz').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();buzz()}});
@@ -714,7 +731,7 @@ function home(){const s=ls.get('tsbg-host'),b=$('#goResume');
   show('home')}
 $('#homeSteps').innerHTML=steps(5);
 $('#goHost').onclick=()=>{ls.del('tsbg-host');tone([[1,.01]]);startHost(false)};
-$('#goResume').onclick=()=>startHost(true);
+$('#goResume').onclick=()=>{tone([[1,.01]]);startHost(true)};
 $('#goJoin').onclick=()=>{jMsg('');show('join');$('#jCode').value?$('#jName').focus():$('#jCode').focus()};
 $('#jBack').onclick=home;
 $('#jCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
