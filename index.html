@@ -68,6 +68,7 @@ input::placeholder{color:var(--ink3)}
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12.5 8.5L16 12l-3.5 3.5"/></symbol>
   <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.9-.9 1.6v.4"/><path d="M12 17.2v.01"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -114,7 +115,9 @@ input::placeholder{color:var(--ink3)}
 <style>
 .jcard{width:min(480px,100%);margin:auto;display:grid;gap:12px;border-radius:28px;padding:clamp(24px,4vw,40px)}
 .jcard h1{font:600 clamp(34px,5vw,44px)/1.1 var(--f);letter-spacing:-.03em;margin:0 0 10px;text-align:center}
-#jCode{font:600 42px/1 var(--f);text-align:center;letter-spacing:.35em;padding:16px 0 16px .35em}
+#jCode{font:600 42px/normal var(--f);text-align:center;letter-spacing:.35em;padding:0 0 0 .35em;height:76px}
+#jCode:placeholder-shown{font-size:18px;font-weight:500;letter-spacing:-.01em;padding:0}
+#jName::placeholder{font-size:18px}
 .jcard .big{width:100%;margin-top:4px}
 </style>
 <section id="join" class="view scr" hidden>
@@ -258,7 +261,7 @@ input::placeholder{color:var(--ink3)}
       <div class="nqbar">
         <button class="no fx b2" id="bNo2" disabled><svg class="ic"><use href="#i-x"/></svg><span data-i="wrong">Wrong</span></button>
         <button class="ok fx b2" id="bOk2" disabled><svg class="ic"><use href="#i-check"/></svg><span data-i="correct">Correct</span></button>
-        <button class="nq pri fx" id="newQ"><svg class="ic"><use href="#i-q"/></svg><span data-i="newQ">New Question</span></button>
+        <button class="nq pri fx" id="newQ"><svg class="ic"><use href="#i-next"/></svg><span data-i="newQ">New Question</span></button>
       </div>
     </div>
   </div>
@@ -418,6 +421,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const PREFIX='trivia-genius-buzz-v1-';
+/* ---- RELAY for mobile data: paste your free Metered "Open Relay" app name and API key here (leave empty to skip) ---- */
+const RELAY={app:'play-trivia',key:'3d4535c00979fb172fe4deef487fcc1cfa6e'};
+const BASE_ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478','turn:eu-0.turn.peerjs.com:3478?transport=tcp','turn:us-0.turn.peerjs.com:3478?transport=tcp'],username:'peerjs',credential:'peerjsp'}];
+let iceP=null;
+function getIce(){return iceP||(iceP=(async()=>{if(!RELAY.app||!RELAY.key)return BASE_ICE;
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),6000);
+    const r=await fetch('https://'+RELAY.app+'.metered.live/api/v1/turn/credentials?apiKey='+encodeURIComponent(RELAY.key),{signal:ctl.signal});clearTimeout(tm);
+    const ice=await r.json();if(Array.isArray(ice)&&ice.length)return[...ice,...BASE_ICE]}catch(e){}
+  iceP=null;return BASE_ICE})())}
+getIce();
 const BASES=[100,200,300,400];                       // 1x 2x 3x 4x, same as the PyQt app
 const COLORS=['#007aff','#ffcc00','#34c759','#ff3b30','#af52de','#30b0c7','#ff2d55','#ff9500','#5856d6','#00c7be']; // blue, yellow, green, red, then more
 const STEPC=['#0894ff','#5e5ce6','#c959dd','#ff2e54','#ff9004','#ffb340'];
@@ -562,11 +575,11 @@ async function startHost(resume){
   soundOn=H.set.sound;H.open=H.set.autoOpen;H.openedAt=Date.now();
   show('host');renderHost();setNet('opening');
   let Peer;try{Peer=await loadPeer()}catch(e){setNet('libFail');return}
-  openPeer(Peer,H.resume?25:8);
+  H.ice=await getIce();openPeer(Peer,H.resume?25:8);
 }
 function openPeer(Peer,tries){
-  const p=new Peer(PREFIX+H.code,{debug:0});H.peer=p;
-  p.on('open',()=>{if(H.peer!==p)return;setNet('');renderHost();hostSave();if(!H.shown){H.shown=true;showJoinOv()}});
+  const p=new Peer(PREFIX+H.code,{debug:0,config:{iceServers:H.ice||BASE_ICE}});H.peer=p;
+  p.on('open',()=>{if(H.peer!==p)return;setNet('');renderHost();hostSave();H.shown=true;});
   p.on('connection',c=>wire(c));
   p.on('disconnected',()=>{if(H.peer!==p||p.destroyed)return;setNet('srvLost');setTimeout(()=>{try{if(p.disconnected&&!p.destroyed)p.reconnect()}catch(e){}},2000)});
   p.on('error',e=>{
@@ -736,7 +749,7 @@ async function join(code,name){
   let Peer;try{Peer=await loadPeer()}catch(e){jMsg('loadFail');$('#jBtn').disabled=false;return}
   if(P.peer&&!P.peer.destroyed&&P.peer.open)return connect();
   if(P.peer)try{P.peer.destroy()}catch(e){}
-  const pr=new Peer({debug:0});P.peer=pr;
+  const pr=new Peer({debug:0,config:{iceServers:await getIce()}});P.peer=pr;
   pr.on('open',()=>{if(P.peer===pr)connect()});
   pr.on('disconnected',()=>{if(P.peer===pr&&!pr.destroyed)setTimeout(()=>{try{if(pr.disconnected&&!pr.destroyed)pr.reconnect()}catch(e){}},1500)});
   pr.on('error',e=>{if(P.peer!==pr)return;
