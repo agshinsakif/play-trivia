@@ -452,7 +452,7 @@ en:{app:'Play Trivia',create:'Create a Room',joinRoom:'Join a Room',resume:'Resu
  keys:'Keys: O open/lock · R reset · C correct · W wrong · N new question',first:'first',waiting:'Waiting for players…',waitHint:'Scan the QR code with a phone camera, or open this website, tap “Join a Room” and type the code.',
  scanJoin:'Scan to join',tapCopy:'Tap to copy the link',copied:'Link copied!',copyFail:'Could not copy. Select the link and copy it.',qrOff:'The QR code shows when the website is online (opened from a web link, not as a file).',
  joinGame:'Join the game',goTo:'Go to {u}',openSite:'Open this website and tap “Join a Room”',roomCode:'Room code',joinedN:'{n} players joined',start:'Start',
- confirm:'Confirmation',yes:'Yes',no:'No',newGameQ:'All scores go back to 0. Players stay in the room.',ngT:'Start a new game?',ngYes:'New Game',cancel:'Cancel',rmYes:'Remove',closeT:'Close this room?',leaveT:'Leave the room?',darkMode:'Dark mode',lightMode:'Light mode',sBuzz:'Buzzer sound',snd_classic:'Classic buzzer',snd_beep:'Double beep',snd_bell:'Bell',snd_chime:'Chime',snd_horn:'Horn',snd_pop:'Pop',removeT:'Remove player',removeQ:'Remove {n} from the room?',
+ confirm:'Confirmation',yes:'Yes',no:'No',newGameQ:'All scores go back to 0. Players who left are removed; connected players stay.',ngT:'Start a new game?',ngYes:'New Game',cancel:'Cancel',rmYes:'Remove',closeT:'Close this room?',leaveT:'Leave the room?',darkMode:'Dark mode',lightMode:'Light mode',sBuzz:'Buzzer sound',snd_classic:'Classic buzzer',snd_beep:'Double beep',snd_bell:'Bell',snd_chime:'Chime',snd_horn:'Horn',snd_pop:'Pop',removeT:'Remove player',removeQ:'Remove {n} from the room?',
  closeQ:'Room {c} closes for everyone and the scores are deleted.',leave:'Leave',leaveQ:'Your score stays with the host if you come back.',
  sAuto:'Open buzzers automatically',sAutoD:'On New Question, New Topic and Reset. Turn off to open them yourself after you read the question.',
  sPen:'Early-buzz penalty',sPenD:'A player who buzzes before you open the buzzers is locked out for that question.',
@@ -472,7 +472,7 @@ az:{app:'Trivia Oyna',create:'Otaq yarat',joinRoom:'Otağa qoşul',resume:'{c} o
  keys:'Klaviatura: O aç/bağla · R sıfırla · C düz · W səhv · N yeni sual',first:'birinci',waiting:'Oyunçular gözlənilir…',waitHint:'QR kodu telefon kamerası ilə skan et və ya bu saytı aç, “Otağa qoşul” düyməsinə bas və kodu yaz.',
  scanJoin:'Qoşulmaq üçün skan et',tapCopy:'Linki kopyalamaq üçün toxun',copied:'Link kopyalandı!',copyFail:'Kopyalamaq alınmadı. Linki seçib kopyala.',qrOff:'QR kod sayt internetdə açılanda görünür (fayl kimi yox, veb linklə).',
  joinGame:'Oyuna qoşul',goTo:'{u} ünvanına keç',openSite:'Bu saytı aç və “Otağa qoşul” düyməsinə bas',roomCode:'Otaq kodu',joinedN:'{n} oyunçu qoşulub',start:'Başla',
- confirm:'Təsdiq',yes:'Bəli',no:'Xeyr',newGameQ:'Bütün xallar 0 olacaq. Oyunçular otaqda qalır.',ngT:'Yeni oyun başlasın?',ngYes:'Yeni oyun',cancel:'Ləğv et',rmYes:'Çıxar',closeT:'Otaq bağlansın?',leaveT:'Otaqdan çıxırsan?',darkMode:'Qaranlıq rejim',lightMode:'İşıqlı rejim',sBuzz:'Düymə səsi',snd_classic:'Klassik səs',snd_beep:'İkiqat bip',snd_bell:'Zəng',snd_chime:'Melodiya',snd_horn:'Şeypur',snd_pop:'Pop',removeT:'Oyunçunu çıxar',removeQ:'{n} otaqdan çıxarılsın?',
+ confirm:'Təsdiq',yes:'Bəli',no:'Xeyr',newGameQ:'Bütün xallar 0 olacaq. Çıxmış oyunçular silinir, qoşulu oyunçular qalır.',ngT:'Yeni oyun başlasın?',ngYes:'Yeni oyun',cancel:'Ləğv et',rmYes:'Çıxar',closeT:'Otaq bağlansın?',leaveT:'Otaqdan çıxırsan?',darkMode:'Qaranlıq rejim',lightMode:'İşıqlı rejim',sBuzz:'Düymə səsi',snd_classic:'Klassik səs',snd_beep:'İkiqat bip',snd_bell:'Zəng',snd_chime:'Melodiya',snd_horn:'Şeypur',snd_pop:'Pop',removeT:'Oyunçunu çıxar',removeQ:'{n} otaqdan çıxarılsın?',
  closeQ:'{c} otağı hamı üçün bağlanır və xallar silinir.',leave:'Çıx',leaveQ:'Geri qayıtsan, xalın aparıcıda qalır.',
  sAuto:'Düymələri avtomatik aç',sAutoD:'Yeni sual, yeni mövzu və sıfırlamada. Sualı oxuyandan sonra özün açmaq istəyirsənsə, söndür.',
  sPen:'Tez basma cəzası',sPenD:'Düymələr açılmamış basan oyunçu həmin sualda bağlanır.',
@@ -568,7 +568,7 @@ function hostSave(){ls.set('tsbg-host',{code:H.code,t:Date.now(),mult:H.mult,cou
 
 async function startHost(resume){
   const saved=resume?ls.get('tsbg-host'):null;
-  H.resume=!!saved;H.shown=!!saved;H.players.clear();H.order=[];H.active=null;H.timerEnd=0;
+  H.resume=!!saved;H.shown=!!saved;clearTimeout(H.pruneT);H.pruneT=null;H.pruneSet=false;H.players.clear();H.order=[];H.active=null;H.timerEnd=0;
   if(saved){H.code=saved.code;H.mult=saved.mult|0;H.count=saved.count|0;H.point=saved.point||BASES[H.mult];Object.assign(H.set,saved.set||{});
     for(const p of saved.players||[])H.players.set(p.id,{...p,color:COLORS.includes(p.color)?p.color:COLORS[H.players.size%COLORS.length],conn:null,online:false,wrong:false,out:false})}
   else{H.code=newCode();H.mult=0;H.count=0;H.point=BASES[0]}
@@ -579,7 +579,8 @@ async function startHost(resume){
 }
 function openPeer(Peer,tries){
   const p=new Peer(PREFIX+H.code,{debug:0,config:{iceServers:H.ice||BASE_ICE}});H.peer=p;
-  p.on('open',()=>{if(H.peer!==p)return;setNet('');renderHost();hostSave();H.shown=true;});
+  p.on('open',()=>{if(H.peer!==p)return;setNet('');renderHost();hostSave();H.shown=true;
+    if(H.resume&&!H.pruneSet){H.pruneSet=true;H.pruneT=setTimeout(()=>{pruneOffline();syncHost()},25000)}});
   p.on('connection',c=>wire(c));
   p.on('disconnected',()=>{if(H.peer!==p||p.destroyed)return;setNet('srvLost');setTimeout(()=>{try{if(p.disconnected&&!p.destroyed)p.reconnect()}catch(e){}},2000)});
   p.on('error',e=>{
@@ -621,13 +622,15 @@ function hostMsg(c,d){
 }
 
 /* --- scoring logic from the PyQt app --- */
+// remove players who left (gray rows); players still connected stay
+function pruneOffline(){for(const[id,p]of[...H.players])if(!p.online)H.players.delete(id);H.order=H.order.filter(o=>H.players.has(o.id));pickActive()}
 function toggleMult(i){H.mult=i;H.count=0;H.point=BASES[i];resetBuzz();syncHost()}           // toggle_button
 function newTopic(){H.count=0;H.point=BASES[H.mult];resetBuzz();syncHost()}                    // new_topic_click
 function newQuestion(){H.count++;H.point=BASES[H.mult]*((H.count%5)+1);resetBuzz();syncHost()} // new_question_click
 function updateScore(id,v){const p=H.players.get(id);if(!p)return;p.score+=v*H.point;syncHost()} // update_score
 async function newGame(){
   if(!await ask({icon:'i-refresh',title:t('ngT'),text:t('newGameQ'),yes:t('ngYes'),danger:true}))return;
-  for(const p of H.players.values())p.score=0;
+  pruneOffline();for(const p of H.players.values())p.score=0;
   H.mult=0;H.count=0;H.point=BASES[0];resetBuzz();syncHost();
 }
 const step=()=>(H.count%5)+1;
