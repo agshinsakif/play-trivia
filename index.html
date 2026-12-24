@@ -211,10 +211,10 @@ input::placeholder{color:var(--ink3)}
   .nqbar{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(color-mix(in srgb,var(--bg) 0%,transparent),var(--bg) 35%);z-index:3}
   .nqbar .b2{display:inline-flex;min-height:56px;font-size:16px;font-weight:600;padding:6px 8px;white-space:nowrap}
   .nq{height:56px;font-size:19px;border-radius:980px}
-  #hJoinBtn span{display:none}.hbar>button:not(.chip){padding:6px 10px;font-size:14px}.timer{font-size:34px}
+  .hbar>button:not(.chip){padding:6px 10px;font-size:14px}.timer{font-size:34px}
 }
 @media(max-width:520px){.hbar>button:not(.chip) span{display:none}.hbar>button:not(.chip){width:38px;padding:0}
-  .brand,#hJoinBtn,.hbar .sp{display:none}.hbar .prefs{order:9;margin-left:auto}.chip{font-size:15px;padding:6px 12px}}
+  .brand,.hbar .sp{display:none}.hbar .prefs{order:9;margin-left:auto}.chip{font-size:15px;padding:6px 12px}}
 </style>
 <section id="host" class="view" hidden>
   <div class="hbar">
@@ -223,8 +223,8 @@ input::placeholder{color:var(--ink3)}
     <span class="chip"><svg class="ic"><use href="#i-users"/></svg><span id="hCount">0</span></span>
     <span class="net" id="hNet" role="status"></span>
     <span class="sp"></span>
+    <button class="chip fx" id="hSoundOn" type="button" hidden><svg class="ic"><use href="#i-sound"/></svg><span data-i="soundOn">Turn on sound</span></button>
     <div class="prefs"><div class="lang"></div><button class="thm fx" type="button"><svg class="ic"><use href="#i-moon"/></svg></button></div>
-    <button class="fx" id="hJoinBtn"><svg class="ic"><use href="#i-qr"/></svg><span data-i="joinScreen">Join screen</span></button>
     <button class="fx" id="hSetBtn"><svg class="ic"><use href="#i-sliders"/></svg><span data-i="settings">Settings</span></button>
     <button class="fx" id="hClose"><svg class="ic"><use href="#i-power"/></svg><span data-i="closeRoom">Close room</span></button>
   </div>
@@ -299,6 +299,10 @@ input::placeholder{color:var(--ink3)}
 .brow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pfoot{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;margin-top:10px;flex-wrap:wrap;color:var(--ink3)}
 .pfoot #pLeave,.pfoot #pTest{min-height:36px;padding:4px 14px;font-size:15px}
+@media(max-width:899px){ /* phone: buzzer on the first screen, the whole leaderboard below it */
+  .pv{height:auto;min-height:100svh;grid-template-rows:auto auto auto minmax(300px,1fr) auto}
+  .bzbox{height:max(300px,52svh);align-self:center}.brows{max-height:none}
+}
 @media(min-width:900px){
   .pv{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto auto auto minmax(0,1fr);column-gap:24px;padding:24px 28px}
   .pside{grid-column:2;grid-row:1/-1;display:flex;flex-direction:column;min-height:0}
@@ -452,7 +456,7 @@ en:{app:'Play Trivia',create:'Create a Room',joinRoom:'Join a Room',resume:'Resu
  keys:'Keys: O open/lock · R reset · C correct · W wrong · N new question',first:'first',waiting:'Waiting for players…',waitHint:'Scan the QR code with a phone camera, or open this website, tap “Join a Room” and type the code.',
  scanJoin:'Scan to join',tapCopy:'Tap to copy the link',copied:'Link copied!',copyFail:'Could not copy. Select the link and copy it.',qrOff:'The QR code shows when the website is online (opened from a web link, not as a file).',
  joinGame:'Join the game',goTo:'Go to {u}',openSite:'Open this website and tap “Join a Room”',roomCode:'Room code',joinedN:'{n} players joined',start:'Start',
- confirm:'Confirmation',yes:'Yes',no:'No',newGameQ:'All scores go back to 0. Players who left are removed; connected players stay.',ngT:'Start a new game?',ngYes:'New Game',cancel:'Cancel',testSound:'Test sound',rmYes:'Remove',closeT:'Close this room?',leaveT:'Leave the room?',darkMode:'Dark mode',lightMode:'Light mode',sBuzz:'Buzzer sound',snd_classic:'Classic buzzer',snd_beep:'Double beep',snd_bell:'Bell',snd_chime:'Chime',snd_horn:'Horn',snd_pop:'Pop',removeT:'Remove player',removeQ:'Remove {n} from the room?',
+ confirm:'Confirmation',yes:'Yes',no:'No',newGameQ:'All scores go back to 0. Players who left are removed; connected players stay.',ngT:'Start a new game?',ngYes:'New Game',cancel:'Cancel',testSound:'Test sound',soundOn:'Turn on sound',rmYes:'Remove',closeT:'Close this room?',leaveT:'Leave the room?',darkMode:'Dark mode',lightMode:'Light mode',sBuzz:'Buzzer sound',snd_classic:'Classic buzzer',snd_beep:'Double beep',snd_bell:'Bell',snd_chime:'Chime',snd_horn:'Horn',snd_pop:'Pop',removeT:'Remove player',removeQ:'Remove {n} from the room?',
  closeQ:'Room {c} closes for everyone and the scores are deleted.',leave:'Leave',leaveQ:'Your score stays with the host if you come back.',
  sAuto:'Open buzzers automatically',sAutoD:'On New Question, New Topic and Reset. Turn off to open them yourself after you read the question.',
  sPen:'Early-buzz penalty',sPenD:'A player who buzzes before you open the buzzers is locked out for that question.',
@@ -472,7 +476,7 @@ az:{app:'Trivia Oyna',create:'Otaq yarat',joinRoom:'Otağa qoşul',resume:'{c} o
  keys:'Klaviatura: O aç/bağla · R sıfırla · C düz · W səhv · N yeni sual',first:'birinci',waiting:'Oyunçular gözlənilir…',waitHint:'QR kodu telefon kamerası ilə skan et və ya bu saytı aç, “Otağa qoşul” düyməsinə bas və kodu yaz.',
  scanJoin:'Qoşulmaq üçün skan et',tapCopy:'Linki kopyalamaq üçün toxun',copied:'Link kopyalandı!',copyFail:'Kopyalamaq alınmadı. Linki seçib kopyala.',qrOff:'QR kod sayt internetdə açılanda görünür (fayl kimi yox, veb linklə).',
  joinGame:'Oyuna qoşul',goTo:'{u} ünvanına keç',openSite:'Bu saytı aç və “Otağa qoşul” düyməsinə bas',roomCode:'Otaq kodu',joinedN:'{n} oyunçu qoşulub',start:'Başla',
- confirm:'Təsdiq',yes:'Bəli',no:'Xeyr',newGameQ:'Bütün xallar 0 olacaq. Çıxmış oyunçular silinir, qoşulu oyunçular qalır.',ngT:'Yeni oyun başlasın?',ngYes:'Yeni oyun',cancel:'Ləğv et',testSound:'Səsi yoxla',rmYes:'Çıxar',closeT:'Otaq bağlansın?',leaveT:'Otaqdan çıxırsan?',darkMode:'Qaranlıq rejim',lightMode:'İşıqlı rejim',sBuzz:'Düymə səsi',snd_classic:'Klassik səs',snd_beep:'İkiqat bip',snd_bell:'Zəng',snd_chime:'Melodiya',snd_horn:'Şeypur',snd_pop:'Pop',removeT:'Oyunçunu çıxar',removeQ:'{n} otaqdan çıxarılsın?',
+ confirm:'Təsdiq',yes:'Bəli',no:'Xeyr',newGameQ:'Bütün xallar 0 olacaq. Çıxmış oyunçular silinir, qoşulu oyunçular qalır.',ngT:'Yeni oyun başlasın?',ngYes:'Yeni oyun',cancel:'Ləğv et',soundOn:'Səsi aç',testSound:'Səsi yoxla',rmYes:'Çıxar',closeT:'Otaq bağlansın?',leaveT:'Otaqdan çıxırsan?',darkMode:'Qaranlıq rejim',lightMode:'İşıqlı rejim',sBuzz:'Düymə səsi',snd_classic:'Klassik səs',snd_beep:'İkiqat bip',snd_bell:'Zəng',snd_chime:'Melodiya',snd_horn:'Şeypur',snd_pop:'Pop',removeT:'Oyunçunu çıxar',removeQ:'{n} otaqdan çıxarılsın?',
  closeQ:'{c} otağı hamı üçün bağlanır və xallar silinir.',leave:'Çıx',leaveQ:'Geri qayıtsan, xalın aparıcıda qalır.',
  sAuto:'Düymələri avtomatik aç',sAutoD:'Yeni sual, yeni mövzu və sıfırlamada. Sualı oxuyandan sonra özün açmaq istəyirsənsə, söndür.',
  sPen:'Tez basma cəzası',sPenD:'Düymələr açılmamış basan oyunçu həmin sualda bağlanır.',
@@ -531,11 +535,11 @@ function buzzer(dur=.85,vol=.4,force){if(!soundOn&&!force)return;try{audioReady(
   out.gain.setValueAtTime(.0001,t0);out.gain.exponentialRampToValueAtTime(vol,t0+.012);out.gain.setValueAtTime(vol,end-.09);out.gain.exponentialRampToValueAtTime(.0001,end);
   const sh=ac.createWaveShaper(),cv=new Float32Array(1024);for(let i=0;i<1024;i++){cv[i]=Math.tanh(3.5*(i/511.5-1))}sh.curve=cv;
   const am=ac.createGain();am.gain.value=.65;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.type='square';lfo.frequency.value=60;lg.gain.value=.35;lfo.connect(lg).connect(am.gain);
-  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=70;
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4500;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=300;
   const mix=ac.createGain();mix.gain.value=.55;mix.connect(sh).connect(am).connect(lp).connect(hp).connect(out).connect(ac.destination);
-  const oscs=[lfo];for(const[type,f,g]of[['sawtooth',118,.55],['square',119.6,.35],['sawtooth',236.5,.22],['square',354,.08]]){const o=ac.createOscillator(),og=ac.createGain();o.type=type;o.frequency.value=f;og.gain.value=g;o.connect(og).connect(mix);oscs.push(o)}
+  const oscs=[lfo];for(const[type,f,g]of[['sawtooth',233,.5],['square',236,.32],['sawtooth',469,.24],['square',702,.1]]){const o=ac.createOscillator(),og=ac.createGain();o.type=type;o.frequency.value=f;og.gain.value=g;o.connect(og).connect(mix);oscs.push(o)}
   for(const o of oscs){o.start(t0);o.stop(end+.05)}}catch(e){}}
-const unlock=()=>{audioReady();if(ac&&ac.state==='interrupted')setTimeout(()=>{if(ac&&ac.state!=='running'){try{ac.close()}catch(e){}ac=null;audioReady()}},300)}; // a call can leave sound stuck: rebuild it on the next tap
+const unlock=()=>{if(ac&&ac.state==='interrupted'){try{ac.close()}catch(e){}ac=null}audioReady()}; // a call can leave sound stuck: rebuild it inside the tap
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)audioReady()});
 document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);
 function note(f,st,d,o={}){const{type='sine',vol=.25,attack=.005,glide=0}=o;try{audioReady();
@@ -649,8 +653,9 @@ function onBuzz(p,at){
   if(!H.open){if(H.set.penalty&&!H.order.length){p.out=true;syncHost()}return}
   // latency fix: use the player's own press time (synced to host clock), never before opening or after arrival
   const at2=Math.max(H.openedAt,Math.min(now,Number.isFinite(at)?at:now));
+  const waiting=H.order.some(o=>!o.res);
   H.order.push({id:p.id,t:at2,res:null});H.order.sort((a,b)=>a.t-b.t);
-  if(H.order.length===1){playBuzz(H.set.snd);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}else tone([[880,.06,'sine']]); // host hears the buzz too
+  if(!waiting){playBuzz(H.set.snd);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}else tone([[880,.06,'sine']]); // host hears the buzz too
   pickActive();syncHost();
 }
 function judge(ok){
@@ -704,7 +709,7 @@ function broadcast(){
   const act=H.players.get(H.active);
   for(const p of all){if(!p.conn)continue;const i=H.order.findIndex(o=>o.id===p.id);
     send(p.conn,{t:'state',code:H.code,open:H.open,point:H.point,step:step(),order,active:act?act.name:null,timerEnd:H.timerEnd,
-      early:H.set.penalty&&!H.open&&!H.order.length,snd:H.set.snd||'classic',board:board.slice(0,10),
+      early:H.set.penalty&&!H.open&&!H.order.length,snd:H.set.snd||'classic',board,
       you:{n:p.name,s:p.score,c:p.color,pos:i+1,res:i>=0?H.order[i].res:null,out:!!p.out,wrong:!!p.wrong,me:H.active===p.id,rank:board.findIndex(b=>b.n===p.name)+1}})}
 }
 function syncHost(){renderHost();broadcast();hostSave()}
@@ -726,13 +731,16 @@ $('#rows').addEventListener('click',async e=>{const b=e.target.closest('button')
     H.players.delete(id);H.order=H.order.filter(o=>o.id!==id);pickActive();syncHost()}});
 $('#bOk').onclick=$('#bOk2').onclick=()=>judge(true);$('#bNo').onclick=$('#bNo2').onclick=()=>judge(false);
 $('#bOpen').onclick=toggleOpen;$('#bReset').onclick=()=>{resetBuzz();syncHost()};
-$('#hCodeChip').onclick=$('#hJoinBtn').onclick=showJoinOv;$('#jStart').onclick=()=>$('#joinOv').hidden=true;
+$('#hCodeChip').onclick=showJoinOv;$('#jStart').onclick=()=>$('#joinOv').hidden=true;
 function copyText(x){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(x);
   return new Promise((res,rej)=>{const a=document.createElement('textarea');a.value=x;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}a.remove()})}
 let copyT=0;
 $('#jUrl').onclick=()=>{const url=joinUrl(H.code),b=$('#jUrl');copyText(url).then(()=>{b.classList.add('done');$('#jUrlS').textContent=t('copied')},()=>{$('#jUrlS').textContent=t('copyFail')});
   clearTimeout(copyT);copyT=setTimeout(()=>{b.classList.remove('done');$('#jUrlS').textContent=t('tapCopy')},2000)};
 $('#hSetBtn').onclick=()=>{$('#sAuto').checked=H.set.autoOpen;$('#sPen').checked=H.set.penalty;$('#sWrong').checked=H.set.wrongLoses;$('#sSound').checked=H.set.sound;$('#sTimer').value=String(H.set.timer);$('#sBuzz').value=H.set.snd||'classic';$('#setOv').hidden=false};
+// the host only hears buzzes if the browser lets this page play sound; show a button when it does not
+setInterval(()=>{$('#hSoundOn').hidden=$('#host').hidden||!soundOn||!!(ac&&ac.state==='running')},500);
+$('#hSoundOn').onclick=()=>{audioReady();playBuzz(H.set.snd,true)};
 $('#sDone').onclick=()=>{H.set={autoOpen:$('#sAuto').checked,penalty:$('#sPen').checked,wrongLoses:$('#sWrong').checked,sound:$('#sSound').checked,timer:+$('#sTimer').value,snd:$('#sBuzz').value};soundOn=H.set.sound;$('#setOv').hidden=true;syncHost()};
 $('#sPlay').onclick=()=>playBuzz($('#sBuzz').value,true);$('#sBuzz').addEventListener('change',()=>playBuzz($('#sBuzz').value,true));
 $('#hClose').onclick=async()=>{if(!await ask({icon:'i-power',title:t('closeT'),text:t('closeQ',{c:H.code}),yes:t('closeRoom'),danger:true}))return;
@@ -784,7 +792,7 @@ function playerMsg(c,d){
   if(!d||typeof d!=='object'||c!==P.conn)return;
   P.seen=Date.now();
   if(d.t==='welcome'){P.joined=true;P.tries=0;$('#jBtn').disabled=false;jMsg('');ls.set('tsbg-name',P.name);$('#pCode').textContent=P.code;show('player');
-    $('#pBoardW').open=matchMedia('(min-width:900px)').matches;
+    $('#pBoardW').open=true;
     try{if(isWeb)history.replaceState(null,'','?room='+P.code)}catch(e){}return}
   if(d.t==='err'){const k=T.en[d.code]?d.code:'noConn';if(!P.joined)fail(k);else pMsg(k);return}
   if(d.t==='pong'){const now=Date.now(),rtt=now-d.c;P.samples.push({rtt,off:d.h+rtt/2-now});P.samples=P.samples.slice(-10);P.offset=P.samples.reduce((a,b)=>b.rtt<a.rtt?b:a).off;return}
@@ -795,7 +803,7 @@ function playerMsg(c,d){
 setInterval(()=>{if(!P.conn||!P.conn.open)return;
   if(P.joined&&Date.now()-P.seen>9000){const c=P.conn;P.conn=null;try{c.close()}catch(e){}lost();return} // host went quiet: reconnect
   send(P.conn,{t:'ping',c:Date.now()})},3000);
-matchMedia('(min-width:900px)').addEventListener('change',e=>{$('#pBoardW').open=e.matches});
+matchMedia('(min-width:900px)').addEventListener('change',e=>{if(e.matches)$('#pBoardW').open=true});
 
 function renderPlayer(){
   const s=P.st;if(!s)return;const y=s.you,bz=$('#bz');
